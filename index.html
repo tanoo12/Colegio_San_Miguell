@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio San Miguel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .active-nav {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 2px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navegación -->
+    <nav class="gradient-bg text-white p-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-graduation-cap text-2xl"></i>
+                <h1 class="text-xl font-bold">Colegio San Miguel</h1>
+            </div>
+            <div class="space-x-2">
+                <a href="#home" class="nav-link px-4 py-2 rounded-lg transition-all" onclick="mostrarSeccion('home')">Inicio</a>
+                <a href="#alumnos" class="nav-link px-4 py-2 rounded-lg transition-all" onclick="mostrarSeccion('alumnos')">Alumnos</a>
+                <a href="#listado" class="nav-link px-4 py-2 rounded-lg transition-all" onclick="mostrarSeccion('listado')">Listado</a>
+                <a href="#historia" class="nav-link px-4 py-2 rounded-lg transition-all" onclick="mostrarSeccion('historia')">Historia</a>
+                <a href="#ia" class="nav-link px-4 py-2 rounded-lg transition-all" onclick="mostrarSeccion('ia')">IA Generativa</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="container mx-auto mt-8 p-4">
+        <!-- Sección Home -->
+        <section id="home" class="seccion">
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8 card-hover">
+                <h2 class="text-2xl font-bold mb-4 section-title">Clima en Posadas</h2>
+                <div id="clima-widget" class="text-center">
+                    <div class="text-5xl mb-4">🌤️</div>
+                    <p id="temperatura" class="text-4xl font-bold text-blue-600">--°C</p>
+                    <p id="descripcion" class="text-gray-600 text-lg mt-2">Cargando...</p>
+                    <p id="ubicacion" class="text-gray-500 mt-1">Posadas, Misiones</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover text-center">
+                    <div class="text-4xl text-blue-600 mb-4">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">Gestión de Alumnos</h3>
+                    <p class="text-gray-600">Sistema completo para administrar estudiantes</p>
+                    <button class="btn-primary mt-4 px-4 py-2 rounded-lg" onclick="mostrarSeccion('alumnos')">
+                        Gestionar Alumnos
+                    </button>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover text-center">
+                    <div class="text-4xl text-green-600 mb-4">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">Nuestra Historia</h3>
+                    <p class="text-gray-600">Conoce nuestra trayectoria educativa</p>
+                    <button class="btn-primary mt-4 px-4 py-2 rounded-lg" onclick="mostrarSeccion('historia')">
+                        Conocer Más
+                    </button>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover text-center">
+                    <div class="text-4xl text-purple-600 mb-4">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">IA en Educación</h3>
+                    <p class="text-gray-600">Explora el futuro de la tecnología</p>
+                    <button class="btn-primary mt-4 px-4 py-2 rounded-lg" onclick="mostrarSeccion('ia')">
+                        Explorar IA
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Cargar Alumno -->
+        <section id="alumnos" class="seccion hidden">
+            <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold mb-6 section-title">Registrar Nuevo Alumno</h2>
+                
+                <form id="form-alumno" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nombre completo *</label>
+                            <input type="text" id="nombre" class="w-full p-3 border border-gray-300 rounded-lg" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                            <input type="email" id="email" class="w-full p-3 border border-gray-300 rounded-lg" required>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Curso *</label>
+                            <select id="curso" class="w-full p-3 border border-gray-300 rounded-lg" required>
+                                <option value="">Seleccionar curso</option>
+                                <option value="1A">1° Año - A</option>
+                                <option value="1B">1° Año - B</option>
+                                <option value="2A">2° Año - A</option>
+                                <option value="2B">2° Año - B</option>
+                                <option value="3A">3° Año - A</option>
+                                <option value="3B">3° Año - B</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Fecha de Nacimiento *</label>
+                            <input type="date" id="fecha_nacimiento" class="w-full p-3 border border-gray-300 rounded-lg" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Teléfono</label>
+                        <input type="tel" id="telefono" class="w-full p-3 border border-gray-300 rounded-lg">
+                    </div>
+
+                    <div class="flex gap-4 pt-4">
+                        <button type="submit" class="flex-1 btn-primary py-3 px-4 rounded-lg font-medium">
+                            Guardar Alumno
+                        </button>
+                        <button type="button" onclick="limpiarFormulario()" class="flex-1 bg-gray-500 text-white py-3 px-4 rounded-lg font-medium">
+                            Limpiar
+                        </button>
+                    </div>
+                </form>
+
+                <div id="mensaje-exito" class="mt-6 p-4 bg-green-100 text-green-700 rounded-lg hidden">
+                    Alumno guardado exitosamente!
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Listado -->
+        <section id="listado" class="seccion hidden">
+            <h2 class="text-2xl font-bold mb-6 section-title">Listado de Alumnos</h2>
+            
+            <div class="mb-8 bg-white p-6 rounded-xl shadow-md">
+                <label class="block text-sm font-medium text-gray-700 mb-3">Filtrar por curso:</label>
+                <div class="flex items-center gap-4">
+                    <select id="filtro-curso" class="p-3 border border-gray-300 rounded-lg">
+                        <option value="">Todos los cursos</option>
+                        <option value="1A">1° Año - A</option>
+                        <option value="1B">1° Año - B</option>
+                        <option value="2A">2° Año - A</option>
+                        <option value="2B">2° Año - B</option>
+                        <option value="3A">3° Año - A</option>
+                        <option value="3B">3° Año - B</option>
+                    </select>
+                    <button onclick="cargarAlumnos()" class="btn-primary px-5 py-3 rounded-lg font-medium">
+                        Filtrar
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700 uppercase">Nombre</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700 uppercase">Email</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700 uppercase">Curso</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700 uppercase">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-alumnos" class="divide-y divide-gray-200">
+                            <tr>
+                                <td colspan="4" class="px-6 py-8 text-center text-gray-500">
+                                    Cargando alumnos...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Historia -->
+        <section id="historia" class="seccion hidden">
+            <h1 class="text-3xl font-bold mb-8 text-center section-title">Historia del Colegio San Miguel</h1>
+            
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-2xl font-bold mb-4 section-title">Nuestros Inicios</h2>
+                <p class="text-gray-700 mb-6 text-lg">
+                    Fundado en 1988, el Colegio San Miguel nació con la visión de brindar educación de calidad 
+                    accesible para todas las familias de la comunidad.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-blue-50 p-6 rounded-lg">
+                        <h3 class="font-bold text-xl mb-2">Misión</h3>
+                        <p>Formar ciudadanos críticos, creativos y comprometidos con su comunidad.</p>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-lg">
+                        <h3 class="font-bold text-xl mb-2">Visión</h3>
+                        <p>Ser reconocidos como líderes en innovación educativa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección IA Generativa -->
+        <section id="ia" class="seccion hidden">
+            <h1 class="text-3xl font-bold mb-8 text-center section-title">Unidad 6 - IA Generativa</h1>
+
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-2xl font-bold mb-4 section-title">¿Qué es la IA Generativa?</h2>
+                <p class="text-gray-700 mb-6">
+                    La IA Generativa es un tipo de inteligencia artificial capaz de crear contenido nuevo y original, 
+                    como texto, imágenes, música o código.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold mb-6 section-title">Herramientas de IA</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="border rounded-xl p-6 card-hover">
+                        <h3 class="font-bold text-xl mb-2">ChatGPT</h3>
+                        <p>Modelo de lenguaje para conversación y escritura.</p>
+                    </div>
+                    <div class="border rounded-xl p-6 card-hover">
+                        <h3 class="font-bold text-xl mb-2">GitHub Copilot</h3>
+                        <p>Asistente de código que sugiere funciones completas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Edición -->
+    <div id="modal-edicion" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-md">
+            <h3 class="text-xl font-bold mb-4">Editar Alumno</h3>
+            
+            <form id="form-edicion" class="space-y-4">
+                <input type="hidden" id="edit-id">
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Nombre completo *</label>
+                    <input type="text" id="edit-nombre" class="w-full p-3 border border-gray-300 rounded-lg" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                    <input type="email" id="edit-email" class="w-full p-3 border border-gray-300 rounded-lg" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Curso *</label>
+                    <select id="edit-curso" class="w-full p-3 border border-gray-300 rounded-lg" required>
+                        <option value="">Seleccionar curso</option>
+                        <option value="1A">1° Año - A</option>
+                        <option value="1B">1° Año - B</option>
+                        <option value="2A">2° Año - A</option>
+                        <option value="2B">2° Año - B</option>
+                        <option value="3A">3° Año - A</option>
+                        <option value="3B">3° Año - B</option>
+                    </select>
+                </div>
+
+                <div class="flex gap-4 pt-4">
+                    <button type="submit" class="flex-1 btn-primary py-3 px-4 rounded-lg font-medium">
+                        Actualizar
+                    </button>
+                    <button type="button" onclick="cerrarModal()" class="flex-1 bg-gray-500 text-white py-3 px-4 rounded-lg font-medium">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let alumnosData = [];
+        let nextId = 6;
+
+        // Funciones de navegación
+        function mostrarSeccion(seccion) {
+            document.querySelectorAll('.seccion').forEach(s => {
+                s.classList.add('hidden');
+            });
+            
+            document.getElementById(seccion).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active-nav');
+            });
+            
+            if (seccion === 'listado') {
+                cargarAlumnos();
+            }
+        }
+
+        // Funcionalidad del clima
+        function obtenerClima() {
+            setTimeout(() => {
+                const datosClima = {
+                    temperatura: Math.floor(Math.random() * 10) + 25,
+                    descripcion: 'Caluroso y húmedo',
+                    ubicacion: 'Posadas, Misiones',
+                    icono: '☀️'
+                };
+                
+                mostrarClima(datosClima);
+            }, 1000);
+        }
+
+        function mostrarClima(datos) {
+            document.getElementById('temperatura').textContent = `${datos.temperatura}°C`;
+            document.getElementById('descripcion').textContent = datos.descripcion;
+            document.getElementById('ubicacion').textContent = datos.ubicacion;
+        }
+
+        // Funciones para gestión de alumnos
+        function cargarAlumnos() {
+            const filtroCurso = document.getElementById('filtro-curso').value;
+            
+            let alumnosFiltrados = alumnosData;
+            if (filtroCurso) {
+                alumnosFiltrados = alumnosData.filter(a => a.curso === filtroCurso);
+            }
+            
+            renderizarTabla(alumnosFiltrados);
+        }
+
+        function renderizarTabla(alumnos) {
+            const tbody = document.getElementById('tabla-alumnos');
+            tbody.innerHTML = '';
+            
+            if (alumnos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="px-6 py-8 text-center text-gray-500">No hay alumnos registrados</td></tr>';
+                return;
+            }
+            
+            alumnos.forEach(alumno => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-gray-50';
+                tr.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap font-medium">${alumno.nombre}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${alumno.email}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">${alumno.curso}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap space-x-2">
+                        <button onclick="editarAlumno(${alumno.id})" class="text-blue-600 hover:text-blue-900 px-3 py-1 border border-blue-600 rounded-lg">
+                            Editar
+                        </button>
+                        <button onclick="eliminarAlumno(${alumno.id})" class="text-red-600 hover:text-red-900 px-3 py-1 border border-red-600 rounded-lg">
+                            Eliminar
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function editarAlumno(id) {
+            const alumno = alumnosData.find(a => a.id === id);
+            if (alumno) {
+                document.getElementById('edit-id').value = alumno.id;
+                document.getElementById('edit-nombre').value = alumno.nombre;
+                document.getElementById('edit-email').value = alumno.email;
+                document.getElementById('edit-curso').value = alumno.curso;
+                document.getElementById('modal-edicion').classList.remove('hidden');
+            }
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal-edicion').classList.add('hidden');
+        }
+
+        function actualizarAlumno() {
+            const id = parseInt(document.getElementById('edit-id').value);
+            const alumno = {
+                id: id,
+                nombre: document.getElementById('edit-nombre').value.trim(),
+                email: document.getElementById('edit-email').value.trim(),
+                curso: document.getElementById('edit-curso').value,
+                fecha_nacimiento: alumnosData.find(a => a.id === id).fecha_nacimiento,
+                telefono: alumnosData.find(a => a.id === id).telefono
+            };
+
+            const index = alumnosData.findIndex(a => a.id === id);
+            if (index !== -1) {
+                alumnosData[index] = alumno;
+                alert('Alumno actualizado exitosamente');
+                cerrarModal();
+                cargarAlumnos();
+            }
+        }
+
+        function eliminarAlumno(id) {
+            if (confirm('¿Estás seguro de eliminar este alumno?')) {
+                alumnosData = alumnosData.filter(a => a.id !== id);
+                alert('Alumno eliminado exitosamente');
+                cargarAlumnos();
+            }
+        }
+
+        function guardarAlumno() {
+            const alumno = {
+                id: nextId++,
+                nombre: document.getElementById('nombre').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                curso: document.getElementById('curso').value,
+                fecha_nacimiento: document.getElementById('fecha_nacimiento').value,
+                telefono: document.getElementById('telefono').value.trim()
+            };
+            
+            alumnosData.push(alumno);
+            mostrarMensajeExito();
+            limpiarFormulario();
+        }
+
+        function mostrarMensajeExito() {
+            const mensaje = document.getElementById('mensaje-exito');
+            mensaje.classList.remove('hidden');
+            setTimeout(() => {
+                mensaje.classList.add('hidden');
+            }, 3000);
+        }
+
+        function limpiarFormulario() {
+            document.getElementById('form-alumno').reset();
+        }
+
+        // Event Listeners
+        document.getElementById('form-edicion').addEventListener('submit', function(e) {
+            e.preventDefault();
+            actualizarAlumno();
+        });
+
+        document.getElementById('modal-edicion').addEventListener('click', function(e) {
+            if (e.target === this) {
+                cerrarModal();
+            }
+        });
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Datos de ejemplo
+            alumnosData = [
+                { id: 1, nombre: 'Ana García', email: 'ana@email.com', curso: '1A', fecha_nacimiento: '2008-05-15', telefono: '3764-123456' },
+                { id: 2, nombre: 'Carlos López', email: 'carlos@email.com', curso: '2B', fecha_nacimiento: '2007-08-22', telefono: '3764-654321' },
+                { id: 3, nombre: 'María Fernández', email: 'maria@email.com', curso: '1A', fecha_nacimiento: '2008-03-10', telefono: '3764-987654' },
+                { id: 4, nombre: 'Juan Pérez', email: 'juan@email.com', curso: '3A', fecha_nacimiento: '2006-11-30', telefono: '3764-456789' },
+                { id: 5, nombre: 'Lucía Martínez', email: 'lucia@email.com', curso: '2A', fecha_nacimiento: '2007-07-14', telefono: '3764-321654' }
+            ];
+            
+            mostrarSeccion('home');
+            obtenerClima();
+            
+            document.getElementById('form-alumno').addEventListener('submit', function(e) {
+                e.preventDefault();
+                guardarAlumno();
+            });
+        });
+    </script>
+</body>
+</html>
